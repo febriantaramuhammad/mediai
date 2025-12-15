@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Klien - MediAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>MediAI Klien</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Dashboard</div>
+                    <a href="#dashboard" class="nav-link active" data-module="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Beranda</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Layanan Medis</div>
+                    <a href="#appointments" class="nav-link" data-module="appointments">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Janji Temu</span>
+                    </a>
+                    <a href="#telehealth" class="nav-link" data-module="telehealth">
+                        <i class="fas fa-video"></i>
+                        <span>Telehealth</span>
+                    </a>
+                    <a href="#records" class="nav-link" data-module="records">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Rekam Medis</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Telemedicine</div>
+                    <a href="#pharmacy" class="nav-link" data-module="pharmacy">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <span>Belanja Obat</span>
+                    </a>
+                    <a href="#prescriptions" class="nav-link" data-module="prescriptions">
+                        <i class="fas fa-prescription"></i>
+                        <span>Resep Saya</span>
+                    </a>
+                    <a href="#lab" class="nav-link" data-module="lab">
+                        <i class="fas fa-flask"></i>
+                        <span>Cek Lab</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Keuangan</div>
+                    <a href="#billing" class="nav-link" data-module="billing">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Tagihan</span>
+                    </a>
+                    <a href="#payments" class="nav-link" data-module="payments">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pembayaran</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Kesehatan Saya</div>
+                    <a href="#health" class="nav-link" data-module="health">
+                        <i class="fas fa-heart"></i>
+                        <span>Catatan Kesehatan</span>
+                    </a>
+                    <a href="#reminders" class="nav-link" data-module="reminders">
+                        <i class="fas fa-bell"></i>
+                        <span>Pengingat</span>
+                    </a>
+                    <a href="#ai-assistant" class="nav-link" data-module="ai-assistant">
+                        <i class="fas fa-robot"></i>
+                        <span>Asisten AI</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">KL</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Klien User</div>
+                        <div class="user-role">Pasien</div>
+                    </div>
+                    <button class="logout-btn" title="Logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1>Dashboard Kesehatan Saya</h1>
+                    <p>Kelola kesehatan Anda dalam satu platform terintegrasi</p>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn-primary" id="newAppointmentBtn">
+                        <i class="fas fa-plus"></i> Buat Janji
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Body -->
+            <div class="content-body">
+                <!-- Dashboard Module -->
+                <div class="module-container active" id="dashboard-module">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h3 class="dashboard-card-title">Janji Mendatang</h3>
+                                <div class="dashboard-card-icon primary">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                            </div>
+                            <div class="dashboard-card-value" id="nextAppointment">-</div>
+                            <div class="dashboard-card-change" id="appointmentDetail">Tidak ada janji</div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h3 class="dashboard-card-title">Resep Aktif</h3>
+                                <div class="dashboard-card-icon success">
+                                    <i class="fas fa-prescription"></i>
+                                </div>
+                            </div>
+                            <div class="dashboard-card-value" id="activePrescriptions">0</div>
+                            <div class="dashboard-card-change" id="prescriptionDetail">Resep aktif</div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h3 class="dashboard-card-title">Tagihan Tertunda</h3>
+                                <div class="dashboard-card-icon warning">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                            </div>
+                            <div class="dashboard-card-value" id="pendingBills">Rp 0</div>
+                            <div class="dashboard-card-change" id="billsDetail">Lunasi segera</div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h3 class="dashboard-card-title">Status Kesehatan</h3>
+                                <div class="dashboard-card-icon danger">
+                                    <i class="fas fa-heartbeat"></i>
+                                </div>
+                            </div>
+                            <div class="dashboard-card-value" id="healthStatus">Baik</div>
+                            <div class="dashboard-card-change" id="healthDetail">Terakhir diperiksa: -</div>
+                        </div>
+                    </div>
+
+                    <!-- Health Summary -->
+                    <div class="form-section mt-2">
+                        <h3 class="form-section-title">Ringkasan Kesehatan</h3>
+                        <div id="healthSummary">
+                            <p>Data kesehatan Anda akan muncul di sini. Mulailah dengan mencatat pemeriksaan rutin.</p>
+                            <button class="btn-primary mt-1" onclick="ClientDashboard.addHealthRecord()">
+                                <i class="fas fa-plus"></i> Tambah Catatan Kesehatan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="table-container mt-2">
+                        <div class="table-header">
+                            <h3 class="table-title">Aktivitas Terkini</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Aktivitas</th>
+                                        <th>Keterangan</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientActivity">
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Module -->
+                <div class="module-container" id="appointments-module">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Janji Temu Saya</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <button class="btn-primary" onclick="ClientDashboard.bookAppointment()">
+                                    <i class="fas fa-plus"></i> Buat Janji Baru
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Waktu</th>
+                                        <th>Dokter</th>
+                                        <th>Jenis</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientAppointments">
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telehealth Module -->
+                <div class="module-container" id="telehealth-module">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Konsultasi Telehealth</h3>
+                        
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header">
+                                    <h3 class="dashboard-card-title">Sesi Mendatang</h3>
+                                    <div class="dashboard-card-icon primary">
+                                        <i class="fas fa-video"></i>
+                                    </div>
+                                </div>
+                                <div id="nextSession">Tidak ada sesi telehealth</div>
+                                <button class="btn-primary mt-1" onclick="ClientDashboard.joinTelehealth()">
+                                    <i class="fas fa-video"></i> Gabung Sesi
+                                </button>
+                            </div>
+                            
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header">
+                                    <h3 class="dashboard-card-title">Riwayat Konsultasi</h3>
+                                    <div class="dashboard-card-icon success">
+                                        <i class="fas fa-history"></i>
+                                    </div>
+                                </div>
+                                <div class="dashboard-card-value" id="sessionHistoryCount">0</div>
+                                <div class="dashboard-card-change">Selesai</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Video Consultation Interface -->
+                        <div style="background: #f8fafc; border-radius: var(--border-radius); padding: 2rem; margin: 2rem 0; text-align: center;">
+                            <i class="fas fa-video" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <h3>Siap untuk Konsultasi Online?</h3>
+                            <p style="margin-bottom: 1.5rem;">Konsultasi dengan dokter melalui video call yang aman dan terenkripsi.</p>
+                            <button class="btn-primary btn-large" onclick="ClientDashboard.startTelehealth()">
+                                <i class="fas fa-play"></i> Mulai Konsultasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pharmacy Module -->
+                <div class="module-container" id="pharmacy-module">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Belanja Obat & Alat Kesehatan</h3>
+                        
+                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; overflow-x: auto;">
+                            <button class="btn-outline active" data-category="all">Semua</button>
+                            <button class="btn-outline" data-category="Obat Bebas">Obat Bebas</button>
+                            <button class="btn-outline" data-category="Resep">Obat Resep</button>
+                            <button class="btn-outline" data-category="Alat Kesehatan">Alat Kesehatan</button>
+                            <button class="btn-outline" data-category="Vitamin">Vitamin</button>
+                        </div>
+                        
+                        <!-- Products will be loaded here -->
+                        <div id="clientProductsGrid" class="products-grid"></div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Module -->
+                <div class="module-container" id="ai-assistant-module">
+                    <div class="form-section">
+                        <h3 class="form-section-title">Asisten AI Kesehatan</h3>
+                        
+                        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                            <div class="dashboard-card" onclick="ClientDashboard.openSymptomChecker()" style="cursor: pointer;">
+                                <div class="dashboard-card-header">
+                                    <h3 class="dashboard-card-title">Pengecek Gejala</h3>
+                                    <div class="dashboard-card-icon primary">
+                                        <i class="fas fa-stethoscope"></i>
+                                    </div>
+                                </div>
+                                <p>Analisis gejala awal dengan AI</p>
+                            </div>
+                            
+                            <div class="dashboard-card" onclick="ClientDashboard.openHealthTips()" style="cursor: pointer;">
+                                <div class="dashboard-card-header">
+                                    <h3 class="dashboard-card-title">Tips Kesehatan</h3>
+                                    <div class="dashboard-card-icon success">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                </div>
+                                <p>Tips kesehatan personal</p>
+                            </div>
+                            
+                            <div class="dashboard-card" onclick="ClientDashboard.openMedicationReminder()" style="cursor: pointer;">
+                                <div class="dashboard-card-header">
+                                    <h3 class="dashboard-card-title">Pengingat Obat</h3>
+                                    <div class="dashboard-card-icon warning">
+                                        <i class="fas fa-bell"></i>
+                                    </div>
+                                </div>
+                                <p>Atur pengingat minum obat</p>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Chat -->
+                        <div style="background: white; border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--box-shadow);">
+                            <h3 style="margin-bottom: 1rem;">Tanya Asisten AI</h3>
+                            <div id="clientAIChat" style="height: 300px; overflow-y: auto; margin-bottom: 1rem; border: 1px solid var(--gray-light); border-radius: var(--border-radius); padding: 1rem;">
+                                <div class="ai-message ai-response">
+                                    <strong>Asisten AI:</strong> Halo! Saya Asisten AI MediAI. Saya bisa membantu menjawab pertanyaan kesehatan, menganalisis gejala, dan memberikan informasi medis. Apa yang bisa saya bantu hari ini?
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="clientAIInput" class="form-control" placeholder="Tanyakan tentang kesehatan Anda...">
+                                <button class="btn-primary" onclick="ClientDashboard.sendAIMessage()">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other modules will be loaded dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="clientModalOverlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="clientModalBody">
+                <!-- Modal content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/localStorageEngine.js"></script>
+    <script src="js/client.js"></script>
+    <script>
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            if (!Utils.requireAuth()) return;
+            
+            const user = Utils.getCurrentUser();
+            if (user.role !== 'client') {
+                window.location.href = 'admin.html';
+                return;
+            }
+            
+            // Initialize client dashboard
+            ClientDashboard.init();
+            
+            // Update user info
+            document.getElementById('userName').textContent = user.fullName;
+            document.getElementById('userAvatar').textContent = 
+                user.fullName.split(' ').map(n => n[0]).join('').toUpperCase().substr(0, 2);
+            
+            // Logout handler
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if (confirm('Apakah Anda yakin ingin logout?')) {
+                    Utils.logout();
+                }
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+                document.querySelector('.sidebar').classList.toggle('active');
+            });
+            
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active state
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected module
+                    const module = this.dataset.module;
+                    ClientDashboard.showModule(module);
+                });
+            });
+            
+            // New appointment button
+            document.getElementById('newAppointmentBtn').addEventListener('click', () => {
+                ClientDashboard.bookAppointment();
+            });
+            
+            // Product category filters
+            document.querySelectorAll('[data-category]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-category]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    ClientDashboard.loadProducts(this.dataset.category);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MediAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>MediAI</span>
+                </div>
+                <h1>Masuk ke Akun Anda</h1>
+                <p style="color: white; font: bold;">Selamat datang kembali di platform telehealth terintegrasi</p>
+            </div>
+            
+            <div class="auth-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="nama@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" id="remember">
+                            <span>Ingat saya</span>
+                        </label>
+                        <a href="#" style="color: var(--primary); text-decoration: none;">Lupa password?</a>
+                    </div>
+                    
+                    <div id="loginMessage" class="alert hidden"></div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        <span id="loginButtonText">Masuk</span>
+                        <span id="loginLoading" class="hidden"><i class="fas fa-spinner fa-spin"></i> Memproses...</span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="auth-footer">
+                <p>Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Initialize auth module
+        Auth.init();
+        
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            const messageEl = document.getElementById('loginMessage');
+            const buttonText = document.getElementById('loginButtonText');
+            const loading = document.getElementById('loginLoading');
+            
+            // Show loading
+            buttonText.classList.add('hidden');
+            loading.classList.remove('hidden');
+            
+            // Clear previous message
+            messageEl.classList.add('hidden');
+            messageEl.textContent = '';
+            
+            try {
+                const success = await Auth.login(email, password, remember);
+                
+                if (success) {
+                    messageEl.textContent = 'Login berhasil! Mengalihkan...';
+                    messageEl.className = 'alert alert-success';
+                    messageEl.classList.remove('hidden');
+                    
+                    // Redirect based on role
+                    setTimeout(() => {
+                        const user = Auth.getCurrentUser();
+                        if (user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'client.html';
+                        }
+                    }, 1000);
+                }
+            } catch (error) {
+                messageEl.textContent = error.message;
+                messageEl.className = 'alert alert-error';
+                messageEl.classList.remove('hidden');
+            } finally {
+                // Hide loading
+                buttonText.classList.remove('hidden');
+                loading.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
